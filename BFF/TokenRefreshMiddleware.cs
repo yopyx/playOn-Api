@@ -21,12 +21,8 @@ namespace BFF
                 context.Request.Path.StartsWithSegments("/api"))
             {
                 await context.Session.LoadAsync();
-                _logger.LogWarning("Session ID: {SessionId}, IsAvailable: {IsAvailable}",
-                    context.Session.Id,
+                _logger.LogDebug("Session store available: {IsAvailable}",
                     context.Session.IsAvailable);
-
-                var idToken = context.Session.GetString("id_token");
-                _logger.LogWarning("id_token present: {Present}", idToken is not null);
 
                 var accessToken = await refreshService.GetValidAccessTokenAsync(context);
 
