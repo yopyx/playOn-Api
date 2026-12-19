@@ -92,7 +92,7 @@ namespace BFF
 
                 if (tokensData is null)
                 {
-                    _logger.LogWarning("No tokens found for user {UserId}", sessionId);
+                    _logger.LogWarning("No tokens found for the current session");
                     return null;
                 }
 
@@ -123,7 +123,7 @@ namespace BFF
                     ct);
 
                 if (!response.IsSuccessStatusCode) {
-                    _logger.LogWarning("Failed to refresh token for user {sessionId}", sessionId);
+                    _logger.LogWarning("Token refresh request failed with status {StatusCode}", response.StatusCode);
                     await _tokenStore.RemoveAsync(sessionId, ct);
                     //_sessionLocks.TryRemove(sessionId, out _); // session is dead, drop the lock
                     return null; // Caller should sign out
@@ -158,8 +158,8 @@ namespace BFF
                 if (!response.IsSuccessStatusCode)
                 {
                     _logger.LogWarning(
-                        "Introspect HTTP error for user {UserId}: {Status}",
-                        sessionId, response.StatusCode);
+                        "Token introspection request failed with status {Status}",
+                        response.StatusCode);
                     return tokenData.AccessToken; // Keycloak unreachable — fail open, keep token
                 }
 
@@ -170,8 +170,7 @@ namespace BFF
                 {
                     // Session was revoked server-side (admin logout, forced session end, etc.)
                     _logger.LogWarning(
-                        "Token is no longer active for user {UserId} — session revoked",
-                        sessionId);
+                        "Token is no longer active — removing session token state");
 
                     await _tokenStore.RemoveAsync(sessionId, ct);
                     //_sessionLocks.TryRemove(sessionId, out _); // session is dead, drop the lock

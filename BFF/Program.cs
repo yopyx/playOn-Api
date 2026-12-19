@@ -152,7 +152,7 @@ builder.Services.AddAuthentication(options =>
             //);
 
             // pull "sub" straight off the raw id_token.
-            // OnTokenValidated hasn't run yet at this point in the pipeline, so context.Principal isn't populated —
+            // OnTokenValidated hasn't run yet at this point in the pipeline, so context.Principal isn't populated â€”
             // reading the JWT directly is the reliable way to get a stable id this early.
             // var idToken = new JwtSecurityTokenHandler().ReadJwtToken(rawIdTokenStr);
             // var stableUserId = idToken.Claims.FirstOrDefault(c => c.Type == "sub")?.Value;
@@ -326,7 +326,7 @@ app.MapSignInEndpoints();
 app.MapSignOutEndpoints();
 app.MapGet("/is_authenticated", (HttpContext ctx) =>
 {
-    if (ctx.User.Identity?.IsAuthenticated==false)
+    if (ctx.User.Identity?.IsAuthenticated != true)
         return Results.Unauthorized();
 
     return Results.Ok(new
@@ -343,7 +343,9 @@ app.MapUserEndpoints();
 var resourcesGroup = app.MapGroup("/api");
 resourcesGroup.MapProtectedResourcesEndpoints();
 
-app.MapGet("/debug/auth", async (HttpContext ctx) =>
+if (app.Environment.IsDevelopment())
+{
+    app.MapGet("/debug/auth", async (HttpContext ctx) =>
 {
     await ctx.Session.LoadAsync();
 
@@ -367,5 +369,6 @@ app.MapGet("/debug/auth", async (HttpContext ctx) =>
         cookies = ctx.Request.Cookies.Select(c => c.Key).ToList()
     });
 }).AllowAnonymous();
+}
 
 app.Run();
