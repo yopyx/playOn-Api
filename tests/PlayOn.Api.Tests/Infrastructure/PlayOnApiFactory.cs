@@ -10,11 +10,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.TestHost;
-using playOn;
+using Microsoft.Extensions.Logging;
 
 namespace PlayOn.Api.Tests.Infrastructure;
 
-public sealed class PlayOnApiFactory : WebApplicationFactory<PlayOnApiAssemblyMarker>
+public sealed class PlayOnApiFactory : WebApplicationFactory<Program>
 {
     private static readonly InMemoryDatabaseRoot DatabaseRoot = new();
 
