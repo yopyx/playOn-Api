@@ -13,7 +13,7 @@ using Microsoft.AspNetCore.TestHost;
 
 namespace PlayOn.Api.Tests.Infrastructure;
 
-public sealed class PlayOnApiFactory : WebApplicationFactory<Program>
+public sealed class PlayOnApiFactory : WebApplicationFactory<PlayOnApiAssemblyMarker>
 {
     private static readonly InMemoryDatabaseRoot DatabaseRoot = new();
 
