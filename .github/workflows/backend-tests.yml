@@ -38,10 +38,3 @@ jobs:
           dotnet-version: "8.0.x"
       - name: Run backend tests
         run: dotnet test tests/PlayOn.Api.Tests/PlayOn.Api.Tests.csproj --configuration Release --logger "trx;LogFileName=playon-backend-tests.trx"
-      - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playon-backend-test-results
-          path: "**/playon-backend-tests.trx"
-          if-no-files-found: ignore
