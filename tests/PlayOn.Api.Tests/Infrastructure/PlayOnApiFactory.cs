@@ -10,6 +10,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.TestHost;
+using playOn;
 
 namespace PlayOn.Api.Tests.Infrastructure;
 
