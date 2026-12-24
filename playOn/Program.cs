@@ -131,3 +131,6 @@ resourceApi.MapLiveChatEndpoints();
 resourceApi.MapWatchHistoryEndpoints();
 
 app.Run();
+
+// Exposes the minimal API entry point to WebApplicationFactory in integration tests.
+public partial class Program { }
